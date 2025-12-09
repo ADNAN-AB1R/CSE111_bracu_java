@@ -1,0 +1,360 @@
+//Task 01
+
+import java.util.*;
+
+public class task_1 {
+    public static void main(String[] args) {
+        Scanner sc= new Scanner(System.in);
+        System.out.println("Please enter 10 numbers: ");
+        int sum=0;
+        int num;
+        int max = 1;
+        int min = 1;
+        Boolean flag = false;
+
+        for (int i = 0; i < 10; i++) {
+            num=sc.nextInt();
+            if (num>0 && num%2!=0) {
+                sum=sum+num;
+                flag=true;
+            }
+            if (num>max) {
+                max=num;
+            }
+            if (num<min) {
+                min=num;
+            }
+        }
+        double avg=sum/10.0;
+        if (flag == true) {
+            System.out.println("Sum= "+sum);
+            System.out.println("Miminum= "+min);
+            System.out.println("Maximum= "+max);
+            System.out.println("Average= "+avg);
+        }
+        else{
+            System.out.println("No odd positive numbers found");
+        }
+        sc.close();
+    }
+}
+
+
+//Task 02
+
+import java.util.*;
+
+public class task_2 {
+    public static void main(String[] args) {
+        Scanner sc= new Scanner(System.in);
+        System.out.println("Please enter the upper limit: ");
+        int ul= sc.nextInt();
+        System.out.println("Please enter the lower limit: ");
+        int ll= sc.nextInt();
+        
+        int pn=0;
+        for (int i = ll; i <=ul; i++) {
+            int count=0;
+            for (int j = 1; j <=i; j++) {
+                if (i%j==0) {
+                    count++;
+                }
+            }
+            if (count==2) {
+                pn++;
+            }    
+        }
+        System.out.println("There are "+pn+" prime numbers between "+ll+" and "+ul);
+    }
+}
+
+//Task 03
+
+
+import java.util.Scanner;
+
+public class task_03 {
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter the first word:");
+        String str1 = sc.next();
+
+        System.out.println("Enter the second word:");
+        String str2 = sc.next();
+
+        String concatenated = str1 + " " + str2;
+        int sum = 0;
+        for (int i = 0; i < concatenated.length(); i++) {
+            sum = sum + (int) (concatenated.charAt(i));
+        }
+        System.out.println(concatenated);
+        System.out.println(sum);
+    }
+}
+
+
+//Task 04
+
+
+import java.util.*;
+
+public class task_04 {
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Please enter the word:");
+        String str = sc.next().toLowerCase();
+        for (int i = 0; i < str.length(); i++) {
+            System.out.print((char) (str.charAt(i) - 1));
+        }
+    }
+}
+
+//Task 05
+
+
+import java.util.*;
+
+public class task_05 {
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Please enter the length of the array: ");
+        int size = sc.nextInt();
+        int[] arr = new int[size];
+        for (int i = 0; i < arr.length; i++) {
+            arr[i] = sc.nextInt();
+        }
+        for (int i = arr.length - 1; i >= 0; i--) {
+            System.out.print(arr[i] + " ");
+        }
+    }
+}
+
+//Task 06
+
+
+import java.util.*;
+
+public class task_06 {
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Please enter the size of the array: ");
+        int size = sc.nextInt();
+        int[] arr = new int[size];
+        System.out.println("Please enter the elements of the array: ");
+        for (int i = 0; i < size; i++) {
+            arr[i] = sc.nextInt();
+        }
+
+        int[] count = new int[size];
+        for (int i = 0; i < size; i++) {
+            count[i] = 0;
+        }
+        for (int i = 0; i < size; i++) {
+            int num = arr[i];
+            boolean flag = false;
+            for (int j = 0; j < i; j++) {
+                if (arr[j] == num) {
+                    flag = true;
+                    break;
+                }
+            }
+            if (!flag) {
+                for (int j = i; j < size; j++) {
+                    if (arr[j] == num) {
+                        count[i]++;
+                    }
+                }
+            }
+        }
+        for (int i = 0; i < size; i++) {
+            if (count[i] != 0) {
+                System.out.println(arr[i] + " - " + count[i] + " times");
+            }
+        }
+    }
+}
+
+
+//Task 07
+
+
+import java.util.*;
+
+public class task_07 {
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Please enter the size of the array: ");
+        int size = sc.nextInt();
+
+        System.out.println("Please enter the elements of the array: ");
+        double[] arr = new double[size];
+        for (int i = 0; i < size; i++) {
+            arr[i] = sc.nextDouble();
+        }
+
+        int count = 0;
+        for (int i = 1; i < size; i++) {
+            if (arr[i] == arr[i - 1]) {
+                count++;
+            } else {
+                System.out.print(arr[i - 1] + " ");
+            }
+        }
+        System.out.println(arr[size - 1]);
+        System.out.println("Removed elements: " + count);
+    }
+}
+
+
+//Task 08
+
+import java.util.*;
+public class task_08 {
+
+    public static void main(String[] args) {
+        Scanner sc= new Scanner(System.in);
+        System.out.println("Please enter the number of rows of the array:");
+        int row= sc.nextInt();
+        System.out.println("Please enter the number of columns of the array: ");
+        int col= sc. nextInt();
+        int[][] arr = new int [row][col];
+        int [] arr2 = new int[row*col];
+        int k=0;
+        for ( int i = 0 ; i < arr.length; i++) {
+            for (int j = 0; j < arr[i].length; j++) {
+                arr [i] [j] = sc.nextInt();
+                arr2 [k] = arr[i][j];
+                k++;
+            }
+            System.out.println();
+        }
+        System.out.println("2D array: ");
+        for ( int i = 0; i < arr.length; i++) {
+            for (int j = 0; j < arr[i].length; j++) {
+                System.out.print(arr[i][j] + " ");
+            }
+            System.out.println();
+        }
+        System.out.println("1D array: ");
+        for (int i = 0; i < arr2.length; i++) {
+            System.out.print(arr2[i] + " " );
+        }
+    }
+}
+
+//Task 09
+
+import java.util.*;
+public class task_09 {
+
+    public static void main(String[] args) {
+        Scanner sc= new Scanner(System.in);
+        System.out.println("Please enter the size of the square matrix: ");
+        int n= sc. nextInt();
+        Boolean flag= true;
+        int arr [] []= new int [n] [n];
+        for ( int i = 0 ; i < arr.length; i++) {
+            for (int j = 0; j < arr[i].length; j++) {
+                arr [i] [j] = sc.nextInt();
+            }
+            System.out.println();
+        }
+        for ( int i = 0 ; i < arr.length; i++) {
+            for (int j = 0; j < arr[i].length; j++) {
+                if ((i==j) && (arr[i] [j]!= 1)) {
+                    flag=false;
+                }
+                if ((i!=j) && (arr [i] [j]!= 0)) {
+                    flag=false;
+                }
+            }
+        }
+        if (flag==true) {
+            System.out.println("Identity Matrix");
+        }
+        else{
+            System.out.println("Not an identity Matrix");
+        }
+        
+    }
+}
+
+//Task 10
+
+
+import java.util.Scanner;
+
+public class task_10 {
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int[][] arr2D = {{0, 0, 10, 0, -1},
+        {0, -1, 0, 0, -1},
+        {-1, 0, -1, 0, 0},
+        {0, -1, 7, 0, -1},
+        {0, -1, 0, -1, 0}
+        };
+        System.out.println("Initial Map:");
+        printMap(arr2D);
+        int row = arr2D.length;
+        int col = arr2D[0].length;
+        int row_pos = -1, col_pos = -1;
+        for (int i = 0; i < arr2D.length; i++) {
+            for (int j = 0; j < arr2D[i].length; j++) {
+                if (arr2D[i][j] == 7) {
+                    row_pos = i;
+                    col_pos = j;
+                }
+            }
+        }
+
+        int turns = 5;
+        while (turns > 0) {
+            int new_row = row_pos, new_col = col_pos;
+            System.out.printf("Enter move %d: ", (6 - turns));
+            String inp = sc.nextLine();
+            if (inp=="UP") {
+              new_row--;
+              }
+            else if (inp=="DOWN") {
+              new_row++;
+              }
+            else if (inp=="LEFT") {
+              new_col--;
+            }
+            else if (inp=="RIGHT") {
+              new_col++;
+            }
+            if (new_row <0 || new_row>= arr2D.length || new_col< 0 || new_col>= arr2D[0].length) {
+                System.out.println("You moved outside the grid.");
+            }
+            if (arr2D[new_row][new_col] == -1) {
+                System.out.println("You stepped on a mine!");
+            }
+            if (arr2D[new_row][new_col]==10) {
+                System.out.println("Treasure found! You win");
+            }
+            arr2D[row_pos][col_pos] = 0;
+            arr2D[new_row][new_col] = 7;
+            row_pos = new_row;
+            col_pos = new_col;
+            System.out.println("Current state:");
+            printMap(arr2D);
+            turns--;
+        }
+        if (turns == 0) {
+            System.out.println("Failed to find the treasure.");
+        }
+    }
+
+    public static void printMap(int[][] arr) {
+        // To-do: print the 2D grid
+    }
+}
